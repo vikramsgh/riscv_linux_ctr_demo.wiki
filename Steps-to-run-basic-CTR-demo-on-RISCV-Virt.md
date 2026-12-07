@@ -1,6 +1,7 @@
 # Overview
 
 This page contains the instructions on running a basic Control Transfer Records demo on a QEMU RISC-V Virt machine.
+Note: Skip 1-4 steps if the setup is already built
 
 # Setup ENV
 ```
@@ -112,7 +113,7 @@ $QEMU/build/qemu-system-riscv64 -M virt,aia=aplic-imsic,aia-guests=5 -cpu rv64,s
 Username is `root` and password is `riscv`.
 Run perf.
 ```
-perf record -e instructions:ppu -c 10000  -b ./a.out
+perf record -e instructions:u -c 10000  -b ./a.out
 perf report -b --stdio
 ```
 
@@ -123,7 +124,7 @@ Example output:
 #
 # Total Lost Samples: 0
 #
-# Samples: 779K of event 'instructions:ppu'
+# Samples: 779K of event 'instructions:u'
 # Event count (approx.): 779285
 #
 # Overhead  Command  Source Shared Object  Source Symbol  Target Symbol  Basic Block Cycles
@@ -145,7 +146,7 @@ Example output:
 ```
 Run perf in RASEMU mode.
 ```
-perf record --call-graph lbr -e instructions:ppu -c 10000  ./a.out
+perf record --call-graph lbr -e instructions:u -c 10000  ./a.out
 perf report -b --stdio
 ```
 
@@ -156,7 +157,7 @@ Example output:
 #
 # Total Lost Samples: 0
 #
-# Samples: 3K of event 'instructions:ppu'
+# Samples: 3K of event 'instructions:u'
 # Event count (approx.): 30470000
 #
 # Children      Self  Command  Shared Object  Symbol    
